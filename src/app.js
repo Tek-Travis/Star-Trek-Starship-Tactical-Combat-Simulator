@@ -1,4 +1,4 @@
-import { createTacticalBoard } from './board.js';
+﻿import { createTacticalBoard } from './board.js';
 import {
   PHASER_HULL_DAMAGE,
   PHASER_SHIELD_DAMAGE,
@@ -35,7 +35,7 @@ import {
 // ============================================================================
 
 function audioUrl(file) {
-  const base = import.meta.env?.BASE_URL ?? './';
+  const base = './';
   return `${base.endsWith('/') ? base : `${base}/`}assets/aistudio/${file}`;
 }
 
@@ -907,7 +907,7 @@ function startHosting(fleetSize, hostSide) {
       }
 
       if (msg.t === 'verify_ok') {
-        state.syncStatus = `Math Synced · #${msg.digestHash.slice(0, 4)}`;
+        state.syncStatus = `Math Synced Â· #${msg.digestHash.slice(0, 4)}`;
         render();
         return;
       }
@@ -919,7 +919,7 @@ function startHosting(fleetSize, hostSide) {
           state: sanitizeStateForSide(state.authGame, curGuestSide),
           reason: `Turn ${msg.turn} calculation mismatch auto-resynced`,
         });
-        showToast(`Turn ${msg.turn} math mismatch detected — authoritative resync sent.`);
+        showToast(`Turn ${msg.turn} math mismatch detected â€” authoritative resync sent.`);
         render();
         return;
       }
@@ -1063,7 +1063,7 @@ function joinRoom(targetRoomId) {
         render();
         board.requestFit();
         enterBattleAudio(msg.yourSide);
-        showToast(`Match started — You command ${msg.yourSide === 1 ? 'Federation' : 'Klingon'}`);
+        showToast(`Match started â€” You command ${msg.yourSide === 1 ? 'Federation' : 'Klingon'}`);
       } else if (msg.t === 'state') {
         state.guestGame = msg.state;
         if (msg.state.phase === 'plan') {
@@ -1105,7 +1105,7 @@ function joinRoom(targetRoomId) {
         if (localNext.lastDigest !== msg.digestHash) {
           state.inFlightOrderIds.clear();
           state.syncStatus = 'Resyncing...';
-          showToast('State mismatch detected — requesting authoritative resync...');
+          showToast('State mismatch detected â€” requesting authoritative resync...');
           peer.sendToHost({
             t: 'resync_req',
             turn: msg.turn,
@@ -1120,7 +1120,7 @@ function joinRoom(targetRoomId) {
         const view = sanitizeStateForSide(localNext, curGuestSide);
         state.guestGame = view;
         state.game = view;
-        state.syncStatus = `Math Synced · #${localNext.lastDigest.slice(0, 4)}`;
+        state.syncStatus = `Math Synced Â· #${localNext.lastDigest.slice(0, 4)}`;
         peer.sendToHost({
           t: 'verify_ok',
           turn: msg.turn,
@@ -1181,7 +1181,7 @@ function submitOrder(shipId, order) {
     const ship = refState.ships.find((s) => s.id === shipId);
     const expectedSide = currentPlannerSide(refState);
     if (refState.phase !== 'plan' || !ship || ship.side !== state.playerSide || expectedSide !== state.playerSide) {
-      showToast('Locked — wait for Host to finish Step 1 orders');
+      showToast('Locked â€” wait for Host to finish Step 1 orders');
       return;
     }
     if (ship.submitted || state.inFlightOrderIds.has(shipId)) {
@@ -1321,9 +1321,9 @@ function syncFactionCssVar() {
 
 function renderFleetOptionsHtml(selectedSize, dataAttr, disabled = false) {
   const opts = [
-    { fs: 1, title: '1 vs 1', sub: '10×10 Sector (1v1)' },
-    { fs: 2, title: '2 vs 2', sub: '10×10 Sector (2v2)' },
-    { fs: 3, title: '3 vs 3', sub: '10×10 Sector (3v3)' },
+    { fs: 1, title: '1 vs 1', sub: '10Ã—10 Sector (1v1)' },
+    { fs: 2, title: '2 vs 2', sub: '10Ã—10 Sector (2v2)' },
+    { fs: 3, title: '3 vs 3', sub: '10Ã—10 Sector (3v3)' },
   ];
   return `<div class="fleet-grid">${opts
     .map(
@@ -1342,15 +1342,15 @@ function renderFactionCardsHtml(selectedSide, dataAttr, lockedSide = null) {
       side: 1,
       code: 'ufp',
       spec: SHIP_SPECS.constitution,
-      teamLabel: 'Team 1 · Federation',
-      sub: '360° Phasers (20 Shd / 5 Hull) · Photon Torpedoes 45° Fwd/Aft (20 Hull / 5 Shd) · 4×25 HP Shields · 100 HP Hull & Warp Core',
+      teamLabel: 'Team 1 Â· Federation',
+      sub: '360Â° Phasers (20 Shd / 5 Hull) Â· Photon Torpedoes 45Â° Fwd/Aft (20 Hull / 5 Shd) Â· 4Ã—25 HP Shields Â· 100 HP Hull & Warp Core',
     },
     {
       side: 2,
       code: 'kli',
       spec: SHIP_SPECS.d7m,
-      teamLabel: 'Team 2 · Klingon',
-      sub: '360° Disruptors (20 Shd / 5 Hull) · Plasma Torpedoes 45° Fwd/Aft (20 Hull / 5 Shd) · 4×25 HP Shields · 100 HP Hull & Warp Core',
+      teamLabel: 'Team 2 Â· Klingon',
+      sub: '360Â° Disruptors (20 Shd / 5 Hull) Â· Plasma Torpedoes 45Â° Fwd/Aft (20 Hull / 5 Shd) Â· 4Ã—25 HP Shields Â· 100 HP Hull & Warp Core',
     },
   ];
   return `<div class="faction-grid">${opts
@@ -1377,7 +1377,7 @@ function renderSplash() {
     <div class="splash-card">
       <div class="splash-header">
         <h1>Starship Tactical Combat Simulator</h1>
-        <p>Step 1 &amp; Step 2 Sequential Blind Orders · Step 3 Simultaneous Combat · Zero Passive Healing.</p>
+        <p>Step 1 &amp; Step 2 Sequential Blind Orders Â· Step 3 Simultaneous Combat Â· Zero Passive Healing.</p>
       </div>
 
       <div class="splash-tabs">
@@ -1451,7 +1451,7 @@ function renderSplash() {
             <div class="section-block">
               <div class="section-label-row">
                 <span class="section-label">Pick Host Faction</span>
-                <span>Joining player commands: <b class="accent-text">${state.hostSide === 1 ? 'Team 2 · Klingon' : 'Team 1 · Federation'}</b></span>
+                <span>Joining player commands: <b class="accent-text">${state.hostSide === 1 ? 'Team 2 Â· Klingon' : 'Team 1 Â· Federation'}</b></span>
               </div>
               ${renderFactionCardsHtml(state.hostSide, 'host-side')}
             </div>
@@ -1498,10 +1498,10 @@ function renderTopBar(ctx) {
   const g = state.game;
   const activeFactionLabel = ctx.plannerSide === 1 ? 'Federation' : 'Klingon';
   const phaseLabel = state.isAnimating
-    ? `Turn ${g.turn} · Step 3: Combat Execution`
+    ? `Turn ${g.turn} Â· Step 3: Combat Execution`
     : g.phase === 'over'
       ? 'Battle Concluded'
-      : `Turn ${g.turn} · Step ${g.plannerStep}: ${activeFactionLabel} Orders`;
+      : `Turn ${g.turn} Â· Step ${g.plannerStep}: ${activeFactionLabel} Orders`;
 
   const modeLabel =
     state.matchMode === 'ai'
@@ -1515,14 +1515,14 @@ function renderTopBar(ctx) {
   topbarRoot.innerHTML = `
     <div class="topbar-zone">
       <span class="topbar-brand">Starship Tactical Combat</span>
-      <span class="accent-text" aria-hidden="true">·</span>
+      <span class="accent-text" aria-hidden="true">Â·</span>
       <span class="font-mono-tabular accent-text" style="font-weight:600;">${esc(phaseLabel)}</span>
     </div>
 
     <div class="topbar-zone topbar-zone-mid">
       <button type="button" class="btn-secondary topbar-btn" data-action="leave-setup">New / Setup</button>
       <span class="font-mono-tabular">
-        ${state.fleetSize}v${state.fleetSize} · ${modeLabel} ·
+        ${state.fleetSize}v${state.fleetSize} Â· ${modeLabel} Â·
         <span class="accent-text" style="font-weight:600;">${state.playerSide === 1 ? 'Federation' : 'Klingon'}</span>
       </span>
       ${
@@ -1542,7 +1542,7 @@ function renderTopBar(ctx) {
               : ''
           }
           <span class="${state.peerConnected ? 'accent-text' : ''}">${esc(state.peerStatus)}</span>
-          ${state.syncStatus ? `<span class="font-mono-tabular muted-text" style="font-size:11px;">· ${esc(state.syncStatus)}</span>` : ''}
+          ${state.syncStatus ? `<span class="font-mono-tabular muted-text" style="font-size:11px;">Â· ${esc(state.syncStatus)}</span>` : ''}
           <button type="button" class="btn-secondary" style="padding:2px 8px;font-size:11px;" data-action="leave-setup">Leave</button>
         </div>`
           : ''
@@ -1608,7 +1608,7 @@ function renderLeftPanel() {
             (s) => `
           <button type="button" class="ship-tab ${s.id === ship.id ? 'active' : ''}" data-action="select-ship" data-ship-id="${esc(s.id)}" title="${esc(s.name)}">
             <div class="truncate" style="font-weight:600;">${esc(s.name.split('(')[0].trim())}</div>
-            <div class="font-mono-tabular accent-text" style="font-size:11px;">${s.dead ? 'Destroyed' : `Hull ${s.hull} · Shd ${s.shields}`}</div>
+            <div class="font-mono-tabular accent-text" style="font-size:11px;">${s.dead ? 'Destroyed' : `Hull ${s.hull} Â· Shd ${s.shields}`}</div>
           </button>`
           )
           .join('')}
@@ -1619,7 +1619,7 @@ function renderLeftPanel() {
       <div class="gauges-block">
         <div>
           <div class="gauge-row">
-            <span class="muted-text">Shields (4×25 HP)</span>
+            <span class="muted-text">Shields (4Ã—25 HP)</span>
             <span class="font-mono-tabular accent-text" style="font-weight:700;">${ship.shields}/100</span>
           </div>
           <div class="gauge-track"><div class="gauge-fill" style="width:${Math.max(0, Math.min(100, ship.shields))}%"></div></div>
@@ -1649,7 +1649,7 @@ function renderLeftPanel() {
 
         <div>
           <div class="gauge-row">
-            <span class="muted-text">Warp Core (${repairEffPct}% Repair${ship.reactor < 40 ? ' · Thrusters Only' : ''})</span>
+            <span class="muted-text">Warp Core (${repairEffPct}% Repair${ship.reactor < 40 ? ' Â· Thrusters Only' : ''})</span>
             <span class="font-mono-tabular accent-text" style="font-weight:700;">${ship.reactor}/100</span>
           </div>
           <div class="gauge-track"><div class="gauge-fill soft" style="width:${Math.max(0, Math.min(100, ship.reactor))}%"></div></div>
@@ -1703,17 +1703,17 @@ function renderLeftPanel() {
         <div class="section-label">Ship Systems Status</div>
         ${
           ship.dead
-            ? `<div class="inset-box" style="padding:8px 12px;font-size:12px;border-color:var(--border-soft);">Vessel Destroyed — All Systems Offline</div>`
+            ? `<div class="inset-box" style="padding:8px 12px;font-size:12px;border-color:var(--border-soft);">Vessel Destroyed â€” All Systems Offline</div>`
             : alerts.length === 0
               ? `<div class="inset-box" style="padding:8px 12px;font-size:12px;">All ship systems at full HP</div>`
               : `<div class="alerts-list">${alerts
                   .map((a) => {
                     const hpStr = a.maxHp === 100 ? `${a.hp} HP` : `${a.hp}/${a.maxHp} HP`;
                     const rightLabel =
-                      a.st === 'destroyed' ? (a.maxHp === 100 ? '0 HP · DEAD' : `0/${a.maxHp} HP · DOWN`) : `${hpStr} · ${a.st === 'repairing' ? 'REP' : 'DMG'}`;
+                      a.st === 'destroyed' ? (a.maxHp === 100 ? '0 HP Â· DEAD' : `0/${a.maxHp} HP Â· DOWN`) : `${hpStr} Â· ${a.st === 'repairing' ? 'REP' : 'DMG'}`;
                     return `
                     <div class="alert-row">
-                      <span>${esc(a.name)}${a.leak && (a.st === 'damaged' || a.st === 'repairing') ? '<span class="accent-text" style="margin-left:6px;font-size:11px;">· Plasma Leak</span>' : ''}</span>
+                      <span>${esc(a.name)}${a.leak && (a.st === 'damaged' || a.st === 'repairing') ? '<span class="accent-text" style="margin-left:6px;font-size:11px;">Â· Plasma Leak</span>' : ''}</span>
                       <span class="font-mono-tabular ${a.st === 'destroyed' ? 'muted-text' : 'accent-text'}" style="font-size:11px;font-weight:600;${a.st === 'destroyed' ? 'text-decoration:line-through;opacity:0.6;' : ''}">${rightLabel}</span>
                     </div>`;
                   })
@@ -1732,7 +1732,7 @@ function renderRightPanel(ctx) {
     <div class="panel-header-row">
       <span class="panel-title">Command Orders</span>
       <span class="font-mono-tabular accent-text" style="font-weight:600;">
-        ${state.isAnimating ? `Turn ${g.turn} · Step 3` : g.phase === 'plan' ? `Turn ${g.turn} · Step ${g.plannerStep}` : `Turn ${g.turn}`}
+        ${state.isAnimating ? `Turn ${g.turn} Â· Step 3` : g.phase === 'plan' ? `Turn ${g.turn} Â· Step ${g.plannerStep}` : `Turn ${g.turn}`}
       </span>
     </div>
     ${
@@ -1741,7 +1741,7 @@ function renderRightPanel(ctx) {
             .map(
               (s) => `
           <button type="button" class="switcher-chip ${s.id === activeShip.id ? 'active' : ''}" data-action="select-ship" data-ship-id="${esc(s.id)}">
-            ${esc(s.name.split('(')[0].trim())}${s.submitted ? ' · Ready' : ''}
+            ${esc(s.name.split('(')[0].trim())}${s.submitted ? ' Â· Ready' : ''}
           </button>`
             )
             .join('')}</div>`
@@ -1765,7 +1765,7 @@ function renderRightPanel(ctx) {
   } else if (state.isAnimating) {
     rightOrders.innerHTML = `
       <div class="waiting-card">
-        <div class="accent-text" style="font-weight:600;">Step 3 · Combat Execution</div>
+        <div class="accent-text" style="font-weight:600;">Step 3 Â· Combat Execution</div>
         <p>Executing maneuvers, weapon fire &amp; space hazards simultaneously on the tactical map...</p>
       </div>
     `;
@@ -1789,7 +1789,7 @@ function renderRightPanel(ctx) {
       rightOrders.innerHTML = ctx.isWaitingForOpponent
         ? `
         <div class="waiting-card">
-          <div class="accent-text" style="font-weight:700;">Step ${g.plannerStep} · Waiting for ${esc(waitingCommanderLabel)} to select commands</div>
+          <div class="accent-text" style="font-weight:700;">Step ${g.plannerStep} Â· Waiting for ${esc(waitingCommanderLabel)} to select commands</div>
           <div class="font-mono-tabular" style="font-size:11px;">${waitingFactionLabel} Fleet: ${plannerLockedCount}/${plannerShips.length} Ready</div>
           <p>Both the tactical map and command controls are locked until ${esc(waitingCommanderLabel)} finishes issuing orders.</p>
         </div>`
@@ -1857,7 +1857,7 @@ function renderRightPanel(ctx) {
           shipInNebula || shipInGravityWell || activeShip.sensorOut > 0
             ? `
           <div class="status-callout">
-            ${shipInNebula ? `<div><b class="accent-text">Inside Space Nebula:</b> Stealth cover active (blocks all shots) · -25% Shields/turn.</div>` : ''}
+            ${shipInNebula ? `<div><b class="accent-text">Inside Space Nebula:</b> Stealth cover active (blocks all shots) Â· -25% Shields/turn.</div>` : ''}
             ${shipInGravityWell ? `<div><b class="danger-text">Black Hole Gravity Well:</b> Suffers 25% Direct Hull damage per turn!</div>` : ''}
             ${activeShip.sensorOut > 0 ? `<div><b class="danger-text">Targeting Sensors Offline:</b> Repair Sensors to 50+ HP to unlock weapons.</div>` : ''}
           </div>`
@@ -1866,7 +1866,7 @@ function renderRightPanel(ctx) {
 
         <div class="section-block">
           <div class="section-label-row">
-            <span class="section-label">Step ${g.plannerStep} · Select Order for ${esc(activeShip.name.split('(')[0].trim())}</span>
+            <span class="section-label">Step ${g.plannerStep} Â· Select Order for ${esc(activeShip.name.split('(')[0].trim())}</span>
             <span class="font-mono-tabular muted-text" style="font-size:10px;">Opponent ${opponentLocked}/${opponentActive.length} Ready</span>
           </div>
 
@@ -1877,7 +1877,7 @@ function renderRightPanel(ctx) {
             </button>
             <button type="button" class="action-btn ${state.planningMode === 'shoot' ? 'active' : ''}" ${!hasIntactWeapon || activeShip.sensorOut > 0 || shipInNebula ? 'disabled' : ''} data-action="plan-mode" data-mode="shoot">
               <div style="font-weight:600;">Weapons</div>
-              <div class="accent-text" style="font-size:10px;">${shipInNebula ? 'In Nebula' : activeShip.sensorOut > 0 ? 'Sensors Out' : '360° / 45°'}</div>
+              <div class="accent-text" style="font-size:10px;">${shipInNebula ? 'In Nebula' : activeShip.sensorOut > 0 ? 'Sensors Out' : '360Â° / 45Â°'}</div>
             </button>
             <button type="button" class="action-btn ${state.planningMode === 'repair' ? 'active' : ''}" ${!hasAnyRepairableDamage(activeShip) ? 'disabled' : ''} data-action="plan-mode" data-mode="repair">
               <div style="font-weight:600;">Repair</div>
@@ -1895,11 +1895,11 @@ function renderRightPanel(ctx) {
               <div class="weapon-grid">
                 <button type="button" class="weapon-btn ${effectiveWeaponKind === 'beam' ? 'active' : ''}" ${!beamAlive ? 'disabled' : ''} data-action="plan-weapon" data-weapon="beam">
                   <div style="font-weight:600;">${esc(spec.beam.type.split('(')[0].trim())}</div>
-                  <div class="font-mono-tabular accent-text" style="font-size:10px;">360° · ${PHASER_SHIELD_DAMAGE} Shd / ${PHASER_HULL_DAMAGE} Hull · ${beamWpn?.hp ?? 0} HP</div>
+                  <div class="font-mono-tabular accent-text" style="font-size:10px;">360Â° Â· ${PHASER_SHIELD_DAMAGE} Shd / ${PHASER_HULL_DAMAGE} Hull Â· ${beamWpn?.hp ?? 0} HP</div>
                 </button>
                 <button type="button" class="weapon-btn ${effectiveWeaponKind === 'missile' ? 'active' : ''}" ${!missileAlive ? 'disabled' : ''} data-action="plan-weapon" data-weapon="missile">
                   <div style="font-weight:600;">${esc(spec.missile.type.split('(')[0].trim())}</div>
-                  <div class="font-mono-tabular accent-text" style="font-size:10px;">45° F/A · ${TORPEDO_HULL_DAMAGE} Hull / ${TORPEDO_SHIELD_DAMAGE} Shd · ${missileWpn?.hp ?? 0} HP</div>
+                  <div class="font-mono-tabular accent-text" style="font-size:10px;">45Â° F/A Â· ${TORPEDO_HULL_DAMAGE} Hull / ${TORPEDO_SHIELD_DAMAGE} Shd Â· ${missileWpn?.hp ?? 0} HP</div>
                 </button>
               </div>
             </div>
@@ -1917,10 +1917,10 @@ function renderRightPanel(ctx) {
                 <button type="button" class="target-btn ${isLocked ? 'active' : ''}" ${!canFire ? 'disabled' : ''} data-action="plan-target" data-target-id="${esc(t.id)}">
                   <div class="panel-header-row">
                     <span style="font-weight:600;">${esc(t.name)}</span>
-                    <span class="font-mono-tabular accent-text" style="font-size:11px;">Shd ${t.shields}/100 · Hull ${t.hull}/100</span>
+                    <span class="font-mono-tabular accent-text" style="font-size:11px;">Shd ${t.shields}/100 Â· Hull ${t.hull}/100</span>
                   </div>
                   <div class="font-mono-tabular ${canFire ? 'muted-text' : 'danger-text'}" style="margin-top:4px;font-size:11px;">
-                    ${canFire && opts.length > 0 ? `Clear LOS · Range ${rng} · ${distChance}% Hit Chance` : esc(info.err || `Range ${rng} · 0%`)}
+                    ${canFire && opts.length > 0 ? `Clear LOS Â· Range ${rng} Â· ${distChance}% Hit Chance` : esc(info.err || `Range ${rng} Â· 0%`)}
                   </div>
                 </button>`;
               })
@@ -1963,7 +1963,7 @@ function renderRightPanel(ctx) {
         <button type="button" class="btn-accent confirm-btn truncate" ${validation.err ? 'disabled' : ''} data-action="confirm-order">
           ${
             state.planningMode === 'move'
-              ? `Lock In Move Order · ${esc(chosenMoveObj?.label.split('(')[0].trim() ?? 'Hold Station')}`
+              ? `Lock In Move Order Â· ${esc(chosenMoveObj?.label.split('(')[0].trim() ?? 'Hold Station')}`
               : state.planningMode === 'shoot'
                 ? 'Lock In Weapons Fire Order'
                 : 'Lock In Repair Order'
@@ -2219,3 +2219,4 @@ appRoot.addEventListener('input', (e) => {
 
 soundEngine.init();
 render();
+

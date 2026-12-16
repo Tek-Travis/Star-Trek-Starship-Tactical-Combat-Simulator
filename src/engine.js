@@ -1,4 +1,4 @@
-import Peer from 'peerjs';
+﻿import Peer from 'peerjs';
 
 // ============================================================================
 // Constants & Ship Specifications
@@ -21,7 +21,7 @@ export const SHIELD_NAMES = {
 };
 
 function shipAssetUrl(file) {
-  const base = import.meta.env?.BASE_URL ?? './';
+  const base = './';
   return `${base.endsWith('/') ? base : `${base}/`}assets/aistudio/${file}`;
 }
 
@@ -752,12 +752,12 @@ export function createGame(opts) {
     log: [
       `Engagement initialized: ${opts.fleetSize}v${opts.fleetSize} sector (${hazards.asteroids.length} Asteroid Belts, 1 Nebula, 1 Black Hole).`,
       'Turn Order: Step 1 (Player 1 Orders) -> Step 2 (Player 2 Orders) -> Step 3 (Execute Both Fleets Together).',
-      `--- Turn 1 — Step 1: ${p1Faction} Command Orders ---`,
-      'Weapons: Phasers 360° (20 Shd / 5 Hull) · Torpedoes 45° Fwd/Aft (20 Hull / 5 Shd). No passive healing — all damage requires a Repair turn command.',
+      `--- Turn 1 â€” Step 1: ${p1Faction} Command Orders ---`,
+      'Weapons: Phasers 360Â° (20 Shd / 5 Hull) Â· Torpedoes 45Â° Fwd/Aft (20 Hull / 5 Shd). No passive healing â€” all damage requires a Repair turn command.',
     ],
     evq: [
       { kind: 'sound', name: 'data_log' },
-      { kind: 'phase_banner', text: `Turn 1 · Step 1: ${p1Faction} Orders` },
+      { kind: 'phase_banner', text: `Turn 1 Â· Step 1: ${p1Faction} Orders` },
     ],
     over: null,
   };
@@ -827,7 +827,7 @@ export function legalMovesForState(q, r, h, cols, rows, canTranslate, hazards) {
       let label = DIR_LABELS[dir];
       let shortLabel = DIR_SHORT[dir];
       if (hazards && isBlackHoleCenter(hazards, nq, nr)) {
-        label = `${DIR_LABELS[dir]} (Black Hole Core — LETHAL)`;
+        label = `${DIR_LABELS[dir]} (Black Hole Core â€” LETHAL)`;
         shortLabel = `${DIR_SHORT[dir]}!`;
       } else if (hazards && isBlackHoleRing(hazards, nq, nr)) {
         label = `${DIR_LABELS[dir]} (Black Hole Ring -25% Hull)`;
@@ -874,13 +874,13 @@ export function shotInfo(G, shipId, weaponKind, targetId) {
   const range = hexDist(s, t);
   if (range < 1) return { range: 0, hitChancePct: 0, err: 'Same hex' };
   if (weaponKind === 'missile' && !inTorpedoArc(s, t)) {
-    return { range, hitChancePct: 0, err: 'Outside 45° Fwd/Aft Torpedo firing cone' };
+    return { range, hitChancePct: 0, err: 'Outside 45Â° Fwd/Aft Torpedo firing cone' };
   }
 
   const blockReason = getShotBlockReason(G.hazards, s, t);
   if (blockReason === 'nebula') {
     const msg = isNebulaHex(G.hazards, s.q, s.r)
-      ? 'Inside Space Nebula — cannot fire'
+      ? 'Inside Space Nebula â€” cannot fire'
       : isNebulaHex(G.hazards, t.q, t.r)
         ? 'Target concealed inside Space Nebula'
         : 'Shot blocked by Space Nebula';
@@ -891,7 +891,7 @@ export function shotInfo(G, shipId, weaponKind, targetId) {
 
   const hitChancePct = hitChanceForRange(range);
   if (hitChancePct <= 0) {
-    return { range, hitChancePct: 0, err: `Range ${range} hexes (0% — max range is 5)` };
+    return { range, hitChancePct: 0, err: `Range ${range} hexes (0% â€” max range is 5)` };
   }
   return { range, hitChancePct };
 }
@@ -948,10 +948,10 @@ export function validatePlannedOrder(G, s, order) {
 
   if (order.mode === 'shoot') {
     if (isNebulaHex(G.hazards, s.q, s.r)) {
-      return { err: 'Inside Space Nebula — move out before firing weapons' };
+      return { err: 'Inside Space Nebula â€” move out before firing weapons' };
     }
     if (s.sensorOut > 0 || s.partHp.sensors < 50) {
-      return { err: 'Targeting sensors offline — repair Sensors to 50+ HP' };
+      return { err: 'Targeting sensors offline â€” repair Sensors to 50+ HP' };
     }
     if (!order.weaponKind || !order.targetId) {
       return { err: 'Select weapon (Phaser/Torpedo) and target ship' };
@@ -981,7 +981,7 @@ export function submitShipOrder(G, shipId, order) {
 
   const expectedSide = currentPlannerSide(G);
   if (!expectedSide || s.side !== expectedSide) {
-    return { err: `Locked — wait for Step ${G.plannerStep} commander to finish orders` };
+    return { err: `Locked â€” wait for Step ${G.plannerStep} commander to finish orders` };
   }
   if (s.submitted) return { err: 'Orders already locked in for this ship' };
 
@@ -1016,9 +1016,9 @@ function checkAndAdvancePlanner(G) {
     G.plannerStep = 2;
     G.localTurnSide = G.secondPlannerSide;
     const nextFaction = G.secondPlannerSide === 1 ? 'Federation' : 'Klingon';
-    addLog(G, `--- Turn ${G.turn} — Step 2: ${nextFaction} Command Orders ---`);
+    addLog(G, `--- Turn ${G.turn} â€” Step 2: ${nextFaction} Command Orders ---`);
     G.evq.push({ kind: 'sound', name: 'data_log' });
-    G.evq.push({ kind: 'phase_banner', text: `Turn ${G.turn} · Step 2: ${nextFaction} Orders` });
+    G.evq.push({ kind: 'phase_banner', text: `Turn ${G.turn} Â· Step 2: ${nextFaction} Orders` });
     G.lastDigest = computeMatchDigest(G);
     return { ok: true, executedStep3: false };
   }
@@ -1096,7 +1096,7 @@ function applySingleRepair(G, s, rep) {
     s.partHp.sensors = Math.min(100, s.partHp.sensors + gain);
     s.sensorStatus = s.partHp.sensors >= 100 ? 'ok' : 'damaged';
     s.sensorOut = s.partHp.sensors < 50 ? 1 : 0;
-    addLog(G, `Repair: ${s.name} Sensors repaired (${s.partHp.sensors} HP${s.sensorOut === 0 ? ' — online' : ' — need 50 HP'}).`);
+    addLog(G, `Repair: ${s.name} Sensors repaired (${s.partHp.sensors} HP${s.sensorOut === 0 ? ' â€” online' : ' â€” need 50 HP'}).`);
     G.evq.push({ kind: 'repair_done', shipId: s.id, label: `Sensors ${s.partHp.sensors} HP` });
   }
 
@@ -1182,7 +1182,7 @@ function executeSimultaneousMoves(G, orderByShip) {
         bounced: it.bounced,
       });
       G.evq.push({ kind: 'sound', name: s.faction === 'UFP' ? 'move_ufp' : 'move_kli' });
-      if (it.bounced) addLog(G, `${s.name} collision course deflected — held starting hex.`);
+      if (it.bounced) addLog(G, `${s.name} collision course deflected â€” held starting hex.`);
       else if (it.toQ !== it.fromQ || it.toR !== it.fromR) addLog(G, `${s.name} maneuvered to new coordinates.`);
       else addLog(G, `${s.name} adjusted heading in place.`);
     }
@@ -1235,7 +1235,7 @@ function applySubsystemDamage(G, t, shooter, dmg, locRoll, side) {
   syncDerivedStatuses(t);
 
   if (t.hull <= 0 && !t.dead) return `*** ${t.name} has been DESTROYED! ***`;
-  if (t.reactor <= 0 && !t.dead) return `*** ${t.name} suffered a Warp Core breach — DESTROYED! ***`;
+  if (t.reactor <= 0 && !t.dead) return `*** ${t.name} suffered a Warp Core breach â€” DESTROYED! ***`;
   return null;
 }
 
@@ -1262,30 +1262,30 @@ function resolvePreselectedWeapons(G, orderByShip, rng) {
     const wLabel = isBeam ? spec.beam.type : spec.missile.type;
 
     if (s.sensorOut > 0 || s.partHp.sensors < 50) {
-      addLog(G, `${s.name} weapons aborted — targeting sensors offline.`);
+      addLog(G, `${s.name} weapons aborted â€” targeting sensors offline.`);
       continue;
     }
     const wpn = getWeaponByKind(s, sh.weaponKind);
     if (!wpn || wpn.hp <= 0) {
-      addLog(G, `${s.name} ${wLabel} offline — cannot fire.`);
+      addLog(G, `${s.name} ${wLabel} offline â€” cannot fire.`);
       continue;
     }
     if (!isBeam && !inTorpedoArc(s, t)) {
-      addLog(G, `${s.name} ${wLabel} lost lock — ${t.name} moved outside 45° Fwd/Aft firing cone.`);
+      addLog(G, `${s.name} ${wLabel} lost lock â€” ${t.name} moved outside 45Â° Fwd/Aft firing cone.`);
       continue;
     }
 
     const blockReason = getShotBlockReason(G.hazards, s, t);
     if (blockReason === 'nebula') {
-      addLog(G, `${s.name} ${wLabel} at ${t.name} — BLOCKED by Space Nebula.`);
+      addLog(G, `${s.name} ${wLabel} at ${t.name} â€” BLOCKED by Space Nebula.`);
       continue;
     }
     if (blockReason === 'asteroid') {
-      addLog(G, `${s.name} ${wLabel} at ${t.name} — BLOCKED by Asteroid Belt.`);
+      addLog(G, `${s.name} ${wLabel} at ${t.name} â€” BLOCKED by Asteroid Belt.`);
       continue;
     }
     if (blockReason === 'black_hole') {
-      addLog(G, `${s.name} ${wLabel} at ${t.name} — BLOCKED by Black Hole.`);
+      addLog(G, `${s.name} ${wLabel} at ${t.name} â€” BLOCKED by Black Hole.`);
       continue;
     }
 
@@ -1300,7 +1300,7 @@ function resolvePreselectedWeapons(G, orderByShip, rng) {
     G.evq.push({ kind: 'sound', name: sndName });
 
     if (!hit) {
-      addLog(G, `${s.name} fires ${wLabel} at ${t.name} (Range ${range}, ${hitChancePct}%) — MISS.`);
+      addLog(G, `${s.name} fires ${wLabel} at ${t.name} (Range ${range}, ${hitChancePct}%) â€” MISS.`);
       G.evq.push({
         kind: 'shot',
         fromId: s.id,
@@ -1353,7 +1353,7 @@ function resolvePreselectedWeapons(G, orderByShip, rng) {
     const facingName = SHIELD_NAMES[side];
     addLog(
       G,
-      `${s.name} hits ${t.name} ${facingName} with ${wLabel} (Range ${range}, ${hitChancePct}%) — ${
+      `${s.name} hits ${t.name} ${facingName} with ${wLabel} (Range ${range}, ${hitChancePct}%) â€” ${
         shieldDrain > 0
           ? `${facingName} -${shieldDrain} (${t.partHp.shields[side]}/${SHIELD_FACING_MAX_HP} HP)`
           : `${facingName} down`
@@ -1447,7 +1447,7 @@ function applyEndOfRoundHazards(G) {
         G.evq.push({ kind: 'sound', name: 'klingon_damage_alert', delayMs: 120 });
       }
       if (s.hull <= 0) {
-        destroyShip(G, s, `*** ${s.name} hull crushed by Black Hole tidal shear — DESTROYED! ***`);
+        destroyShip(G, s, `*** ${s.name} hull crushed by Black Hole tidal shear â€” DESTROYED! ***`);
         return;
       }
     }
@@ -1456,7 +1456,7 @@ function applyEndOfRoundHazards(G) {
       s.hitThisRound = true;
       const drained = drainNebulaShields(s, NEBULA_SHIELD_DRAIN);
       if (drained > 0) {
-        addLog(G, `Hazard: ${s.name} inside Space Nebula — Shields -${drained} (${s.shields}/100 HP left).`);
+        addLog(G, `Hazard: ${s.name} inside Space Nebula â€” Shields -${drained} (${s.shields}/100 HP left).`);
       } else {
         addLog(G, `Hazard: ${s.name} concealed in Space Nebula (Shields 0/100 HP).`);
       }
@@ -1468,9 +1468,9 @@ function finishGameOver(G, aliveSides) {
   const winner = aliveSides.size === 1 ? Array.from(aliveSides)[0] : null;
   const reason = winner
     ? winner === 1
-      ? 'Federation Fleet Victorious — Enemy Vessels Neutralized'
-      : 'Klingon Fleet Victorious — Enemy Vessels Neutralized'
-    : 'Mutual Destruction — No Active Ships Remain';
+      ? 'Federation Fleet Victorious â€” Enemy Vessels Neutralized'
+      : 'Klingon Fleet Victorious â€” Enemy Vessels Neutralized'
+    : 'Mutual Destruction â€” No Active Ships Remain';
   G.over = { winner, reason };
   G.phase = 'over';
   addLog(G, reason);
@@ -1486,8 +1486,8 @@ export function executeTurnStep3(G, orders, seed) {
     orderByShip.set(entry.shipId, entry.order);
   }
 
-  addLog(G, `=== Turn ${G.turn} — Step 3: Executing Both Fleets ===`);
-  G.evq.push({ kind: 'phase_banner', text: `Turn ${G.turn} · Step 3: Combat Execution` });
+  addLog(G, `=== Turn ${G.turn} â€” Step 3: Executing Both Fleets ===`);
+  G.evq.push({ kind: 'phase_banner', text: `Turn ${G.turn} Â· Step 3: Combat Execution` });
 
   // 1. Explicit Repair turn commands only (zero passive healing anywhere)
   for (const s of G.ships) {
@@ -1506,7 +1506,7 @@ export function executeTurnStep3(G, orders, seed) {
     return;
   }
 
-  // 3. Weapons Fire (Phasers 360° -> Torpedoes 45° Fwd/Aft)
+  // 3. Weapons Fire (Phasers 360Â° -> Torpedoes 45Â° Fwd/Aft)
   resolvePreselectedWeapons(G, orderByShip, rng);
   aliveSides = new Set(G.ships.filter(isShipActive).map((s) => s.side));
   if (aliveSides.size <= 1) {
@@ -1536,9 +1536,9 @@ export function executeTurnStep3(G, orders, seed) {
   G.localTurnSide = G.firstPlannerSide;
   G.turnSeed = rng.nextU32() || 0x9e3779b9;
   const p1Faction = G.firstPlannerSide === 1 ? 'Federation' : 'Klingon';
-  addLog(G, `--- Turn ${G.turn} — Step 1: ${p1Faction} Command Orders ---`);
+  addLog(G, `--- Turn ${G.turn} â€” Step 1: ${p1Faction} Command Orders ---`);
   G.evq.push({ kind: 'sound', name: 'data_log' });
-  G.evq.push({ kind: 'phase_banner', text: `Turn ${G.turn} · Step 1: ${p1Faction} Orders` });
+  G.evq.push({ kind: 'phase_banner', text: `Turn ${G.turn} Â· Step 1: ${p1Faction} Orders` });
   G.lastDigest = computeMatchDigest(G);
 }
 
@@ -1867,3 +1867,4 @@ export class PeerSession {
     this.peer = null;
   }
 }
+
