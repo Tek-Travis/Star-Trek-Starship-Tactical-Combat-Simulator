@@ -1,0 +1,6 @@
+{
+  "name": "Starship Tactical Combat Simulator",
+  "description": "Turn-based WebGL tactical starship combat simulator featuring Federation Constitution vs. Klingon D-7M fleet battles, AI opponent, and PeerJS multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

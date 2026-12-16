@@ -1,0 +1,6 @@
+{
+  "summary": "Revised implementation plan replacing Three.js with a custom native WebGL2/WebGL shader engine alongside Vanilla HTML, CSS, and minimal JavaScript modules, keeping ship PNGs and MP3 audio, enforcing complete Main Map Area and Command Orders lockout, and guaranteeing zero passive healing.",
+  "updatedAt": "2026-12-16T06:35:13.851152075Z",
+  "requestFeedback": true,
+  "userFacing": true
+}
